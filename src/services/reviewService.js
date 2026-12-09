@@ -9,6 +9,10 @@ const prisma = new PrismaClient({ adapter });
 
 const UPDATABLE_FIELDS = ["rating", "comment"];
 
+const handleError = (res,error)=>{
+  if(error.statusCode)return res.status(error.statusCode).json({ error: error.message });
+  return res.status(500).json({ error: "Error interno del servidor" });
+}
 // Crear reseña validando User en PostgreSQL y Specialty en MongoDB
 const createReviewService = async ({ userId, specialtyId, rating, comment }) => {
   // 1. Validar formato y existencia de la especialidad en MongoDB
@@ -34,6 +38,7 @@ const createReviewService = async ({ userId, specialtyId, rating, comment }) => 
     specialtyId,
     rating,
     comment,
+    tags,
   });
 };
 

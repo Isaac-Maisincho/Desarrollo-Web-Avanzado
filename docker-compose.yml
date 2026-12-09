@@ -9,7 +9,7 @@
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: espe-postgres
+    container_name: espe-postgres-clinica
     restart: unless-stopped
     environment:
       POSTGRES_USER: espe_user
@@ -27,7 +27,7 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:9
-    container_name: espe-pgadmin
+    container_name: espe-pgadmin-clinica
     restart: unless-stopped
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@espe.com
@@ -42,7 +42,7 @@ services:
 
   mongo:
     image: mongo:8
-    container_name: espe-mongo
+    container_name: espe-mongo-clinica
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: espe_user
