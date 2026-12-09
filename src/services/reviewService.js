@@ -38,7 +38,6 @@ const createReviewService = async ({ userId, specialtyId, rating, comment }) => 
     specialtyId,
     rating,
     comment,
-    tags,
   });
 };
 

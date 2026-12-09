@@ -52,7 +52,7 @@ const specialtySchema = new mongoose.Schema({
   createdAt: Date,
   slug: {
     type:String,
-    require: true,
+    required: true,
   },
 });
 

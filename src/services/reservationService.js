@@ -8,7 +8,7 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 const checkSpecialty = async (speciltyId)=>{
-  if(speciltyId == underfined) return ;
+  if (speciltyId == null) return;
   if(!isValidObjectId(speciltyId) || !(await Specilty.exists({_id: speciltyId}))){
     throw new Error("La especialidad no existe");
   }

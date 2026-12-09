@@ -12,7 +12,8 @@ const search = ({ name, area } = {}, fields = "-__v") => {
 };
 
 const findById = (id) => {
-    isValidObjectId(id);
+  if (!isValidObjectId(id)) return null;
+  return Specialty.findById(id);
 };
 
 const existById = async (id) => {
@@ -21,15 +22,15 @@ const existById = async (id) => {
 };
 
 const updateDurationArea = (area, durationMinutes) => {
-    Specialty.updateMany({ area }, { durationMinutes }, {runValidators: true});
+    return Specialty.updateMany({ area }, { durationMinutes }, {runValidators: true});
 };
 
 const deleteAreaById = (area) => {
-    Specialty.deleteMany({ area });
+    return Specialty.deleteMany({ area });
 };
 
 const deleteById = (id) => {
-    Specialty.findByIdAndDelete(id);
+    return Specialty.findByIdAndDelete(id);
 }
 
 

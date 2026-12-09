@@ -43,7 +43,7 @@ const getSpecialtyById = async (req,res)=>{
         if(!specialty){
             return res.status(404).json({error:"Specialty no encontrada"});
         }
-        res.json(specialty.toJSON({virtual:true}));
+        res.json(specialty.toJSON({virtuals:true}));
     }catch(error){
         handlerError(res,error);
     }
@@ -67,7 +67,7 @@ const updateSpecialty = async (req,res)=>{
         if(!specialty){
             return res.status(404).json({error:"Specialty no encontrada"});
         }
-        res.json(specialty.toJSON({virtual:true}));
+        res.json(specialty.toJSON({virtuals:true}));
     }catch(error){
         handlerError(res,error);
     }

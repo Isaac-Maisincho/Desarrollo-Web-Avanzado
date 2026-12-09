@@ -1,6 +1,7 @@
 require("dotenv").config();
 const { PrismaClient } = require("@prisma/client");
 const { PrismaPg } = require("@prisma/adapter-pg");
+const bcrypt = require("bcryptjs");
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -15,7 +16,7 @@ async function main() {
     data: {
       name: "Paulo Galarza",
       email: "paulo.galarza@example.com",
-      password: "admin123",
+      password: await bcrypt.hash("admin123", 10),
       role: "ADMIN",
     },
   });
@@ -23,7 +24,7 @@ async function main() {
     data: {
       name: "Julian Galarza",
       email: "julian.galarza@example.com",
-      password: "user123",
+      password: await bcrypt.hash("user123", 10),
       role: "USER",
     },
   });

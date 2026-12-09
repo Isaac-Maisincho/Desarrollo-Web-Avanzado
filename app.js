@@ -13,10 +13,10 @@ const prisma = new PrismaClient({ adapter });
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-const LoggerMiddleware = require("./middlewares/logger");
-const errorHandler = require("./middlewares/errorHandler");
-const { isValidUser } = require("./utils/validation");
-const authenticateToken = require("./middlewares/auth");
+const LoggerMiddleware = require("./src/middlewares/logger");
+const errorHandler = require("./src/middlewares/errorHandler");
+const { isValidUser } = require("./src/utils/validation");
+const authenticateToken = require("./src/middlewares/auth");
 
 const app = express();
 app.use(bodyParser.json());
@@ -168,8 +168,6 @@ app.get("/protected-route", authenticateToken, (req, res) => {
   res.send("Esta es una ruta protegida");
 });
 
-app.use(errorHandler);
-
 app.post("/register", async (req, res) => {
   const { email, password, name } = req.body;
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -191,14 +189,16 @@ app.post("/login", async (req, res) => {
     return res.status(400).json({ error: "Invalid email or password" });
   const validPassword = await bcrypt.compare(password, user.password);
   if (!validPassword)
-    res.status(400).json({ error: "Invalid email or password" });
+    return res.status(400).json({ error: "Invalid email or password" });
   const token = jwt.sign(
-    { id: user.id, role: user.rol },
+    { id: user.id, role: user.role },
     process.env.JWT_SECRET,
     { expiresIn: "4h" },
   );
   res.json({ token });
 });
+
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
